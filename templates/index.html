@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RPS Arena — Playful AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@400;600;700&family=Orbitron:wght@600;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <div class="stage" aria-hidden="true">
+      <div class="blob magenta"></div>
+      <div class="blob lime"></div>
+      <div class="blob cyan"></div>
+      <div class="blob tangerine"></div>
+
+      <div class="cube cube-a">
+        <span style="--f: 0"></span><span style="--f: 1"></span>
+        <span style="--f: 2"></span><span style="--f: 3"></span>
+        <span style="--f: 4"></span><span style="--f: 5"></span>
+      </div>
+      <div class="cube cube-b">
+        <span style="--f: 0"></span><span style="--f: 1"></span>
+        <span style="--f: 2"></span><span style="--f: 3"></span>
+        <span style="--f: 4"></span><span style="--f: 5"></span>
+      </div>
+      <div class="ring ring-a"></div>
+      <div class="ring ring-b"></div>
+      <div class="pyramid"></div>
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <span class="floater f1">✊</span>
+      <span class="floater f2">✋</span>
+      <span class="floater f3">✌️</span>
+      <span class="floater f4">⭐</span>
+      <span class="floater f5">💎</span>
+      <span class="floater f6">⚡</span>
+    </div>
+
+    <canvas id="burst" class="burst"></canvas>
+
+    <header class="topbar">
+      <p class="badge">ML ARENA</p>
+      <h1>
+        <span class="word neon-pink">ROCK</span>
+        <span class="word neon-lime">PAPER</span>
+        <span class="word neon-cyan">SCISSORS</span>
+      </h1>
+      <p class="tagline">Train a cheeky decision tree by playing with style</p>
+    </header>
+
+    <main class="board">
+      <section class="hud">
+        <article class="score-card you">
+          <span class="label">YOU</span>
+          <strong id="score-user">0</strong>
+          <span class="chip">Hero</span>
+        </article>
+
+        <article class="crystal">
+          <div class="crystal-core">VS</div>
+          <p class="round-label">Round <b id="round-count">0</b></p>
+          <p class="draw-label">Draws <b id="score-draw">0</b></p>
+        </article>
+
+        <article class="score-card ai">
+          <span class="label">AI BOT</span>
+          <strong id="score-ai">0</strong>
+          <span class="chip">Brain</span>
+        </article>
+      </section>
+
+      <p id="predict-chip" class="predict">Pick a move — the bot is watching your patterns</p>
+
+      <section class="arena" id="arena">
+        <div class="fighter">
+          <p class="side-name">YOU</p>
+          <div class="token" id="user-token">
+            <div class="token-inner">
+              <div class="face front">❓</div>
+              <div class="face back" id="user-face">✊</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="boom" id="result-banner">CHOOSE!</div>
+
+        <div class="fighter">
+          <p class="side-name">AI</p>
+          <div class="token" id="ai-token">
+            <div class="token-inner">
+              <div class="face front">🤖</div>
+              <div class="face back" id="ai-face">✋</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="controls">
+        <p class="hint">Tap a 3D power-up</p>
+        <div class="moves">
+          <button class="move rock" data-move="rock" type="button">
+            <span class="gem"></span>
+            <span class="icon">✊</span>
+            <span class="move-name">Rock</span>
+          </button>
+          <button class="move paper" data-move="paper" type="button">
+            <span class="gem"></span>
+            <span class="icon">✋</span>
+            <span class="move-name">Paper</span>
+          </button>
+          <button class="move scissors" data-move="scissors" type="button">
+            <span class="gem"></span>
+            <span class="icon">✌️</span>
+            <span class="move-name">Scissors</span>
+          </button>
+        </div>
+        <button class="reset" id="reset" type="button">↺ New match</button>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='game.js') }}"></script>
+  </body>
+</html>
